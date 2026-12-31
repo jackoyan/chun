@@ -1,6 +1,16 @@
 // Ano automático no rodapé
 document.getElementById("anoAtual").textContent = new Date().getFullYear();
 
+// Clique na logo sempre rola suavemente para o topo da página
+const brandLink = document.querySelector(".brand");
+if (brandLink) {
+  brandLink.addEventListener("click", (e) => {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    history.replaceState(null, "", "#topo");
+  });
+}
+
 // Menu mobile
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
