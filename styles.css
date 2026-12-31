@@ -778,6 +778,10 @@ h3 {
   background: #151211;
 }
 
+.chun-map.is-dark .leaflet-tile-pane {
+  filter: invert(100%) hue-rotate(180deg) brightness(93%) contrast(92%) sepia(16%);
+}
+
 .map-toolbar {
   position: absolute;
   top: 14px;

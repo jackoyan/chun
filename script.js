@@ -70,10 +70,11 @@ if (qrToggleBtn && qrDrawer && qrImage && qrUrlText) {
   });
 }
 
-// Mapa interativo estilizado (Leaflet + CartoDB Retina) — R. João Cachoeira, 1413
+// Mapa interativo estilizado (Leaflet + OpenStreetMap sem API key) — R. João Cachoeira, 1413
 const mapEl = document.getElementById("chunMap");
 if (mapEl && typeof L !== "undefined") {
   const chunCoords = [-23.5924828, -46.6753425];
+  mapEl.classList.add("is-dark");
 
   const map = L.map("chunMap", {
     center: chunCoords,
@@ -86,23 +87,10 @@ if (mapEl && typeof L !== "undefined") {
   map.on("click", () => map.scrollWheelZoom.enable());
   map.on("mouseout", () => map.scrollWheelZoom.disable());
 
-  const tileOptions = {
-    maxZoom: 20,
-    subdomains: "abcd",
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> &copy; <a href="https://carto.com/">CARTO</a>',
-  };
-
-  const darkTiles = L.tileLayer(
-    "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
-    tileOptions
-  );
-  const lightTiles = L.tileLayer(
-    "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",
-    tileOptions
-  );
-
-  let isDarkTheme = true;
-  darkTiles.addTo(map);
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+  }).addTo(map);
 
   // Pino customizado com o selo 春 do Chun
   const chunIcon = L.divIcon({
@@ -130,20 +118,12 @@ if (mapEl && typeof L !== "undefined") {
     });
   }
 
-  // Botão para alternar entre Mapa Escuro (padrão) e Mapa Claro (Voyager colorido)
+  // Botão para alternar instantaneamente entre Mapa Escuro e Mapa Claro
   const toggleThemeBtn = document.getElementById("toggleMapThemeBtn");
   if (toggleThemeBtn) {
     toggleThemeBtn.addEventListener("click", () => {
-      if (isDarkTheme) {
-        map.removeLayer(darkTiles);
-        lightTiles.addTo(map);
-        toggleThemeBtn.textContent = "Mapa Escuro";
-      } else {
-        map.removeLayer(lightTiles);
-        darkTiles.addTo(map);
-        toggleThemeBtn.textContent = "Mapa Claro";
-      }
-      isDarkTheme = !isDarkTheme;
+      const darkActive = mapEl.classList.toggle("is-dark");
+      toggleThemeBtn.textContent = darkActive ? "Mapa Claro" : "Mapa Escuro";
     });
   }
 }
