@@ -14,6 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&amp;family=Noto+Serif+SC:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
 
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body id="topo">
@@ -322,68 +323,63 @@
       </div>
     </section>
 
-    <!-- Localização, Horários e Contato -->
+    <!-- Localização, Horários e Contato (Layout Lado a Lado com Mapa Customizado) -->
     <section class="section contact-section" id="contato">
       <div class="container">
-        <div class="section-header">
-          <span class="section-kicker">Venha nos Visitar</span>
-          <h2>Horários, Endereço &amp; Contato</h2>
-        </div>
+        <div class="visit-showcase">
+          <!-- Coluna Esquerda: Endereço, Horários e Reservas -->
+          <div class="visit-details">
+            <span class="section-kicker">Venha nos Visitar</span>
+            <h2>Onde Estamos &amp; Horários</h2>
 
-        <div class="info-cards">
-          <div class="info-card">
-            <h3>Endereço</h3>
-            <p class="info-main">R. João Cachoeira, 1413 — Vila Nova Conceição</p>
-            <p class="info-muted">São Paulo — SP &bull; CEP 04535-015</p>
-            <a href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Jo%C3%A3o+Cachoeira,+1413+-+Vila+Nova+Concei%C3%A7%C3%A3o,+S%C3%A3o+Paulo+-+SP,+04535-015" target="_blank" rel="noopener" class="text-link">
-              Abrir rota no Google Maps &rarr;
-            </a>
-          </div>
+            <div class="visit-block">
+              <div class="visit-address-title">
+                <span class="pin-dot" aria-hidden="true"></span>
+                <strong>R. João Cachoeira, 1413</strong>
+              </div>
+              <p class="visit-address-sub">Vila Nova Conceição / Itaim Bibi &bull; São Paulo – SP &bull; CEP 04535-015</p>
+              <div class="route-pills">
+                <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Rua+Jo%C3%A3o+Cachoeira,+1413+-+Vila+Nova+Concei%C3%A7%C3%A3o,+S%C3%A3o+Paulo+-+SP,+04535-015" target="_blank" rel="noopener" class="route-pill">
+                  Rota no Google Maps &nearr;
+                </a>
+                <a href="https://waze.com/ul?ll=-23.5924828,-46.6753425&amp;navigate=yes" target="_blank" rel="noopener" class="route-pill">
+                  Abrir no Waze &nearr;
+                </a>
+              </div>
+            </div>
 
-          <div class="info-card">
-            <h3>Horário de Funcionamento</h3>
-            <ul class="hours-list">
-              <li><span>Terça a Sexta (Almoço)</span> <strong>11h30 – 15h00</strong></li>
-              <li><span>Terça a Quinta (Jantar)</span> <strong>18h30 – 22h30</strong></li>
-              <li><span>Sexta e Sábado (Jantar)</span> <strong>18h30 – 23h30</strong></li>
-              <li><span>Domingo</span> <strong>12h00 – 16h30</strong></li>
-              <li><span>Segunda-feira</span> <strong class="closed">Fechado</strong></li>
-            </ul>
-          </div>
+            <div class="visit-block">
+              <h3>Horário de Funcionamento</h3>
+              <ul class="hours-list">
+                <li><span>Terça a Sexta (Almoço)</span> <strong>11h30 – 15h00</strong></li>
+                <li><span>Terça a Quinta (Jantar)</span> <strong>18h30 – 22h30</strong></li>
+                <li><span>Sexta e Sábado (Jantar)</span> <strong>18h30 – 23h30</strong></li>
+                <li><span>Domingo</span> <strong>12h00 – 16h30</strong></li>
+                <li><span>Segunda-feira</span> <strong class="closed">Fechado</strong></li>
+              </ul>
+            </div>
 
-          <div class="info-card">
-            <h3>Reservas &amp; Delivery</h3>
-            <p class="info-muted">Atendemos por ordem de chegada e reservas pelo WhatsApp. Consulte também nosso delivery próprio.</p>
-            <div class="contact-links">
-              <a href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Chun." target="_blank" rel="noopener" class="btn btn-primary btn-block">
-                Chamar no WhatsApp
+            <div class="visit-actions">
+              <a href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Chun." target="_blank" rel="noopener" class="btn btn-primary">
+                Reservas &amp; Delivery (WhatsApp)
               </a>
-              <a href="https://instagram.com/" target="_blank" rel="noopener" class="btn btn-outline btn-block">
-                @chun.restaurante no Instagram
+              <a href="https://instagram.com/" target="_blank" rel="noopener" class="btn btn-outline">
+                @chun.restaurante
               </a>
             </div>
           </div>
-        </div>
 
-        <!-- Mapa interativo do Google Maps integrado na página -->
-        <div class="map-card">
-          <div class="map-card-header">
-            <div>
-              <strong>Chun &mdash; R. João Cachoeira, 1413</strong>
-              <span>Vila Nova Conceição / Itaim Bibi, São Paulo &ndash; SP</span>
+          <!-- Coluna Direita: Mapa Interativo Estilizado -->
+          <div class="visit-map-stage">
+            <div class="map-toolbar">
+              <button type="button" class="map-chip" id="recenterMapBtn" title="Voltar o mapa para o restaurante">
+                Centralizar no Chun
+              </button>
+              <button type="button" class="map-chip" id="toggleMapThemeBtn" title="Alternar estilo claro ou escuro do mapa">
+                Mapa Claro
+              </button>
             </div>
-            <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Rua+Jo%C3%A3o+Cachoeira,+1413+-+Vila+Nova+Concei%C3%A7%C3%A3o,+S%C3%A3o+Paulo+-+SP,+04535-015" target="_blank" rel="noopener" class="btn btn-sm btn-outline">
-              Traçar Rota no App
-            </a>
-          </div>
-          <div class="map-embed-wrap">
-            <iframe
-              title="Localização do Restaurante Chun na R. João Cachoeira, 1413"
-              src="https://maps.google.com/maps?q=Rua%20Jo%C3%A3o%20Cachoeira%2C%201413%2C%20S%C3%A3o%20Paulo%20-%20SP%2C%2004535-015&amp;t=&amp;z=16&amp;ie=UTF8&amp;iwloc=&amp;output=embed"
-              loading="lazy"
-              allowfullscreen
-              referrerpolicy="no-referrer-when-downgrade"
-            ></iframe>
+            <div id="chunMap" class="chun-map" aria-label="Mapa interativo mostrando o restaurante Chun na Rua João Cachoeira, 1413"></div>
           </div>
         </div>
       </div>
@@ -405,6 +401,7 @@
     </div>
   </footer>
 
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="script.js"></script>
 </body>
 </html>

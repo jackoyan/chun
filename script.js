@@ -69,3 +69,81 @@ if (qrToggleBtn && qrDrawer && qrImage && qrUrlText) {
     }
   });
 }
+
+// Mapa interativo estilizado (Leaflet + CartoDB Retina) — R. João Cachoeira, 1413
+const mapEl = document.getElementById("chunMap");
+if (mapEl && typeof L !== "undefined") {
+  const chunCoords = [-23.5924828, -46.6753425];
+
+  const map = L.map("chunMap", {
+    center: chunCoords,
+    zoom: 16,
+    scrollWheelZoom: false, // ativa ao clicar no mapa para não atrapalhar a rolagem da página
+    zoomControl: true,
+  });
+
+  // Ativa zoom na rodinha do mouse quando o usuário clica no mapa
+  map.on("click", () => map.scrollWheelZoom.enable());
+  map.on("mouseout", () => map.scrollWheelZoom.disable());
+
+  const tileOptions = {
+    maxZoom: 20,
+    subdomains: "abcd",
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> &copy; <a href="https://carto.com/">CARTO</a>',
+  };
+
+  const darkTiles = L.tileLayer(
+    "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
+    tileOptions
+  );
+  const lightTiles = L.tileLayer(
+    "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",
+    tileOptions
+  );
+
+  let isDarkTheme = true;
+  darkTiles.addTo(map);
+
+  // Pino customizado com o selo 春 do Chun
+  const chunIcon = L.divIcon({
+    className: "chun-pin-wrapper",
+    html: '<div class="chun-pin"><span>春</span></div>',
+    iconSize: [46, 46],
+    iconAnchor: [23, 44],
+    popupAnchor: [0, -42],
+  });
+
+  const marker = L.marker(chunCoords, { icon: chunIcon }).addTo(map);
+  marker
+    .bindPopup(
+      '<div class="map-popup-title">CHUN 春 &mdash; Cozinha Chinesa &amp; Lámen</div>' +
+      '<div class="map-popup-addr">R. João Cachoeira, 1413 &bull; Vila Nova Conceição</div>'
+    )
+    .openPopup();
+
+  // Botão para voltar ao restaurante após andar pelo mapa
+  const recenterBtn = document.getElementById("recenterMapBtn");
+  if (recenterBtn) {
+    recenterBtn.addEventListener("click", () => {
+      map.flyTo(chunCoords, 16, { duration: 0.8 });
+      marker.openPopup();
+    });
+  }
+
+  // Botão para alternar entre Mapa Escuro (padrão) e Mapa Claro (Voyager colorido)
+  const toggleThemeBtn = document.getElementById("toggleMapThemeBtn");
+  if (toggleThemeBtn) {
+    toggleThemeBtn.addEventListener("click", () => {
+      if (isDarkTheme) {
+        map.removeLayer(darkTiles);
+        lightTiles.addTo(map);
+        toggleThemeBtn.textContent = "Mapa Escuro";
+      } else {
+        map.removeLayer(lightTiles);
+        darkTiles.addTo(map);
+        toggleThemeBtn.textContent = "Mapa Claro";
+      }
+      isDarkTheme = !isDarkTheme;
+    });
+  }
+}
