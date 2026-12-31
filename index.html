@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHUN 春 | Cozinha Chinesa &amp; Lámen</title>
+  <meta name="description" content="Chun — Restaurante de comida chinesa artesanal e lámen. Caldos de longa cocção, massa fresca, guiozas na chapa e clássicos de wok. Confira nosso cardápio em PDF." />
+
+  <!-- Favicon em SVG (selo oriental Chun) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23C83228'/%3E%3Crect x='5' y='5' width='54' height='54' rx='8' fill='none' stroke='%23F5EFE6' stroke-width='2' opacity='0.75'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23F5EFE6' font-family='serif'%3E春%3C/text%3E%3C/svg%3E" />
+
+  <!-- Tipografia Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&amp;family=Noto+Serif+SC:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- =========================================================
+       CONFIGURAÇÃO RÁPIDA:
+       - Para atualizar o cardápio: basta substituir o arquivo "cardapio.pdf" na mesma pasta.
+       - Para trocar o WhatsApp: procure por "5511999999999" abaixo e coloque seu número com DDD.
+  ========================================================== -->
+
+  <!-- Cabeçalho / Navegação -->
+  <header class="navbar" id="topo">
+    <div class="container nav-inner">
+      <a href="#topo" class="brand" aria-label="Chun Cozinha Chinesa e Lámen">
+        <span class="brand-seal" aria-hidden="true">春</span>
+        <div class="brand-text">
+          <span class="brand-name">CHUN</span>
+          <span class="brand-sub">Cozinha Chinesa &amp; Lámen</span>
+        </div>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#destaques">Destaques</a>
+        <a href="#cardapio">Cardápio PDF</a>
+        <a href="#sobre">Nossa Cozinha</a>
+        <a href="#contato">Horários &amp; Local</a>
+        <a href="cardapio.pdf" target="_blank" rel="noopener" class="btn btn-sm btn-primary">
+          Ver Cardápio (PDF)
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            Tradição Chinesa &bull; Massa Fresca &bull; Fogo de Wok
+          </div>
+          <h1>
+            Alma chinesa,<br />
+            <em>caldo fumegante</em><br />
+            em cada tigela.
+          </h1>
+          <p class="hero-lead">
+            No <strong>Chun (春)</strong>, preparamos caldos cozidos lentamente por 12 horas, macarrão puxado fresco, guiozas dourados na chapa e clássicos autênticos de Sichuan e Cantão.
+          </p>
+
+          <div class="hero-actions">
+            <a href="cardapio.pdf" target="_blank" rel="noopener" class="btn btn-primary btn-lg">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="16" y1="13" x2="8" y2="13"/>
+                <line x1="16" y1="17" x2="8" y2="17"/>
+              </svg>
+              Abrir Cardápio em PDF
+            </a>
+            <a href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Gostaria%20de%20fazer%20um%20pedido%20ou%20reserva%20no%20Chun." target="_blank" rel="noopener" class="btn btn-outline btn-lg">
+              Pedir / Reservar no WhatsApp
+            </a>
+          </div>
+
+          <div class="hero-badges">
+            <div>
+              <strong>12h</strong>
+              <span>Caldo artesanal</span>
+            </div>
+            <div class="divider-v"></div>
+            <div>
+              <strong>Salão &amp; Delivery</strong>
+              <span>Terça a Domingo</span>
+            </div>
+            <div class="divider-v"></div>
+            <div>
+              <strong>Opções Veg</strong>
+              <span>Lámen &amp; Wok</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="visual-frame">
+            <img src="assets/hero-lamen.jpg" alt="Tigela fumegante de lámen artesanal do restaurante Chun com chashu, ovo marinado e cebolinha" />
+            <div class="floating-stamp" aria-hidden="true">
+              <span>春</span>
+              <small>CHUN</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Destaques da Casa -->
+    <section class="section" id="destaques">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Sabores Assinatura</span>
+          <h2>Destaques da Cozinha</h2>
+          <p>Uma prévia dos pratos mais pedidos da casa. Para consultar todos os itens, bebidas e sobremesas, acesse o nosso PDF completo logo abaixo.</p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Categorias do cardápio">
+          <button class="tab-btn active" role="tab" aria-selected="true" data-tab="lamen">Lámen Artesanal</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="dimsum">Entradas &amp; Dim Sum</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="wok">Clássicos de Wok</button>
+        </div>
+
+        <!-- Aba: Lámen -->
+        <div class="menu-grid active" id="tab-lamen" role="tabpanel">
+          <article class="dish-card">
+            <div class="dish-top">
+              <h3>Chun Classic Chashu Shoyu</h3>
+              <span class="price">R$ 54</span>
+            </div>
+            <p>Caldo rico de 12 horas com tare de shoyu envelhecido, barriga suína chashu glaceada, ovo marinado ajitama, alga nori e cebolinha fresca.</p>
+            <span class="dish-tag">Mais pedido</span>
+          </article>
+
+          <article class="dish-card">
+            <div class="dish-top">
+              <h3>Sichuan Dan-Dan Lámen</h3>
+              <span class="price">R$ 56</span>
+            </div>
+            <p>Caldo aveludado de pasta de gergelim tostado e pimenta Sichuan, ragu suíno condimentado, bok choy crocante e óleo de pimenta da casa.</p>
+            <span class="dish-tag spicy">Levemente picante</span>
+          </article>
+
+          <article class="dish-card">
+            <div class="dish-top">
+              <h3>Wonton Lámen Imperial</h3>
+              <span class="price">R$ 58</span>
+            </div>
+            <p>Caldo dourado e aromático com massa fina artesanal, wontons recheados de camarão e suíno, gengibre fresco e óleo de gergelim.</p>
+          </article>
+
+          <article class="dish-card">
+            <div class="dish-top">
+              <h3>Shiitake &amp; Missô Lámen</h3>
+              <span class="price">R$ 52</span>
+            </div>
+            <p>Caldo umami 100% vegetal de cogumelos secos e kombu, shiitake grelhado na manteiga vegetal, tofu dourado, milho tostado e brotos.</p>
+            <span class="dish-tag veg">Vegetariano</span>
+          </article>
+        </div>
+
+        <!-- Aba: Entradas & Dim Sum -->
+        <div class="menu-grid" id="tab-dimsum" role="tabpanel">
+          <article class="dish-card">
+            <div class="dish-top">
+              <h3>Guioza Artesanal Chun (6 unid.)</h3>
+              <span class="price">R$ 32</span>
+            </div>
+            <p>Massa fina aberta na casa, selada crocante na chapa e cozida no vapor. Sabores: suíno com gengibre e nirá ou mix de cogumelos.</p>
+            <span class="dish-tag">Feito à mão</span>
+          </article>
+
+          <article class="dish-card">
+            <div class="dish-top">
+              <h3>Bao de Pancetta Glaceada (2 unid.)</h3>
+              <span class="price">R$ 34</span>
+            </div>
+            <p>Pão chinês macio no vapor recheado com barriga suína braseada em hoisin, picles agridoce de pepino, amendoim e coentro.</p>
+          </article>
+
+          <article class="dish-card">
+            <div class="dish-top">
+              <h3>Pepino Chinês Smashed</h3>
+              <span class="price">R$ 24</span>
+            </div>
+            <p>Clássico <em>Pai Huang Gua</em>: pepino crocante marinado em vinagre negro Chinkiang, alho tostado, gergelim e chili oil artesanal.</p>
+            <span class="dish-tag veg">Vegano</span>
+          </article>
+
+          <article class="dish-card">
+            <div class="dish-top">
+              <h3>Harumaki Crocante (4 unid.)</h3>
+              <span class="price">R$ 26</span>
+            </div>
+            <p>Rolinhos primavera dourados recheados de legumes salteados e cogumelos, servidos com molho agridoce de ameixa e gengibre.</p>
+          </article>
+        </div>
+
+        <!-- Aba: Clássicos de Wok -->
+        <div class="menu-grid" id="tab-wok" role="tabpanel">
+          <article class="dish-card">
+            <div class="dish-top">
+              <h3>Frango Kung Pao de Wok</h3>
+              <span class="price">R$ 49</span>
+            </div>
+            <p>Sobrecoxa suculenta salteada em alta temperatura com amendoim torrado, pimentões, cebolinha e molho agridoce levemente picante.</p>
+            <span class="dish-tag spicy">Clássico Sichuan</span>
+          </article>
+
+          <article class="dish-card">
+            <div class="dish-top">
+              <h3>Mapo Tofu Tradicional</h3>
+              <span class="price">R$ 48</span>
+            </div>
+            <p>Tofu macio envolto em molho aromático de pasta fermentada doubanjiang, toque de pimenta Sichuan e cebolinha. Acompanha arroz jasmim.</p>
+          </article>
+
+          <article class="dish-card">
+            <div class="dish-top">
+              <h3>Yakisoba Artesanal de Wok</h3>
+              <span class="price">R$ 47</span>
+            </div>
+            <p>Macarrão selado na wok com carnes selecionadas, acelga, brócolis, cenoura crocante e molho escuro balanceado da casa.</p>
+          </article>
+
+          <article class="dish-card">
+            <div class="dish-top">
+              <h3>Arroz Frito Chao Fan</h3>
+              <span class="price">R$ 44</span>
+            </div>
+            <p>Arroz jasmim salteado no fogo alto com cubos de chashu, ovo caipira, ervilhas frescas, cebolinha e aroma defumado de wok.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção do Cardápio em PDF -->
+    <section class="section pdf-section" id="cardapio">
+      <div class="container">
+        <div class="pdf-box">
+          <div class="pdf-header">
+            <div>
+              <span class="section-kicker">Menu Completo Atualizado</span>
+              <h2>Cardápio Oficial em PDF</h2>
+              <p>Visualize nosso cardápio completo aqui mesmo na página, abra em tela cheia no celular ou baixe o arquivo PDF.</p>
+            </div>
+
+            <div class="pdf-buttons">
+              <a href="cardapio.pdf" target="_blank" rel="noopener" class="btn btn-primary">
+                Abrir Cardápio em Nova Aba
+              </a>
+              <a href="cardapio.pdf" download="Cardapio-Chun.pdf" class="btn btn-outline">
+                Baixar PDF
+              </a>
+              <button type="button" class="btn btn-ghost" id="qrToggleBtn">
+                QR Code para Mesa
+              </button>
+            </div>
+          </div>
+
+          <!-- Painel opcional de QR Code (útil para imprimir e colocar nas mesas) -->
+          <div class="qr-drawer" id="qrDrawer" hidden>
+            <div class="qr-inner">
+              <img id="qrImage" alt="QR Code direto para o PDF do cardápio Chun" width="150" height="150" />
+              <div>
+                <h3>QR Code direto para o PDF</h3>
+                <p>Quando o site estiver publicado online, este QR Code abre diretamente o arquivo <code>cardapio.pdf</code> no celular do cliente — ideal para imprimir nas mesas ou no balcão.</p>
+                <p class="qr-url" id="qrUrlText"></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Visualizador embutido do PDF -->
+          <div class="pdf-viewer-wrap">
+            <object data="cardapio.pdf#view=FitH" type="application/pdf" class="pdf-frame" aria-label="Visualizador do Cardápio Chun em PDF">
+              <div class="pdf-fallback">
+                <p>No seu navegador de celular, toque no botão abaixo para abrir o cardápio em PDF com leitura nítida em tela cheia:</p>
+                <a href="cardapio.pdf" target="_blank" rel="noopener" class="btn btn-primary btn-lg">
+                  Toque para Abrir o Cardápio (PDF)
+                </a>
+              </div>
+            </object>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sobre / Nossa Cozinha -->
+    <section class="section" id="sobre">
+      <div class="container story-grid">
+        <div class="story-image">
+          <img src="assets/pratos-chineses.jpg" alt="Guiozas dourados no cesto de bambu e pratos chineses salteados na wok do restaurante Chun" />
+        </div>
+        <div class="story-content">
+          <span class="section-kicker">Nossa Essência</span>
+          <h2>O encontro entre o fogo da wok e o conforto do lámen</h2>
+          <p>
+            <strong>Chun (春)</strong> significa <em>primavera</em> em mandarim — estação que simboliza renovação, frescor e mesa farta. Nossa cozinha nasceu do desejo de unir duas paixões orientais sob o mesmo teto: os pratos chineses clássicos feitos na wok incandescente e tigelas reconfortantes de lámen artesanal.
+          </p>
+          <ul class="story-pillars">
+            <li>
+              <strong>Caldos sem atalhos:</strong> ossos, aromáticos, gengibre e cogumelos cozidos lentamente para extrair profundidade natural de umami.
+            </li>
+            <li>
+              <strong>Dim sum dobrado à mão:</strong> guiozas, wontons e baos preparados fresca e diariamente na nossa bancada.
+            </li>
+            <li>
+              <strong>Wok Hei verdadeiro:</strong> salteados rápidos em chama alta que preservam a crocância dos vegetais e o sabor defumado característico.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Localização, Horários e Contato -->
+    <section class="section contact-section" id="contato">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Venha nos Visitar</span>
+          <h2>Horários, Endereço &amp; Contato</h2>
+        </div>
+
+        <div class="info-cards">
+          <div class="info-card">
+            <h3>Endereço</h3>
+            <p class="info-main">Rua Exemplo Oriental, 288 — Pinheiros</p>
+            <p class="info-muted">São Paulo — SP &bull; CEP 05400-000</p>
+            <a href="https://maps.google.com/?q=Sao+Paulo" target="_blank" rel="noopener" class="text-link">
+              Abrir rota no Google Maps &rarr;
+            </a>
+          </div>
+
+          <div class="info-card">
+            <h3>Horário de Funcionamento</h3>
+            <ul class="hours-list">
+              <li><span>Terça a Sexta (Almoço)</span> <strong>11h30 – 15h00</strong></li>
+              <li><span>Terça a Quinta (Jantar)</span> <strong>18h30 – 22h30</strong></li>
+              <li><span>Sexta e Sábado (Jantar)</span> <strong>18h30 – 23h30</strong></li>
+              <li><span>Domingo</span> <strong>12h00 – 16h30</strong></li>
+              <li><span>Segunda-feira</span> <strong class="closed">Fechado</strong></li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <h3>Reservas &amp; Delivery</h3>
+            <p class="info-muted">Atendemos por ordem de chegada e reservas pelo WhatsApp. Consulte também nosso delivery próprio.</p>
+            <div class="contact-links">
+              <a href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Chun." target="_blank" rel="noopener" class="btn btn-primary btn-block">
+                Chamar no WhatsApp
+              </a>
+              <a href="https://instagram.com/" target="_blank" rel="noopener" class="btn btn-outline btn-block">
+                @chun.restaurante no Instagram
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-seal sm" aria-hidden="true">春</span>
+        <span><strong>CHUN</strong> &mdash; Cozinha Chinesa &amp; Lámen</span>
+      </div>
+      <div class="footer-links">
+        <a href="cardapio.pdf" target="_blank" rel="noopener">Cardápio PDF</a>
+        <a href="#destaques">Pratos</a>
+        <a href="#contato">Endereço</a>
+      </div>
+      <p class="footer-copy">&copy; <span id="anoAtual"></span> Chun Restaurante. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
